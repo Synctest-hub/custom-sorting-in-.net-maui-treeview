@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:syncfusion="clr-namespace:Syncfusion.Maui.TreeView;assembly=Syncfusion.Maui.TreeView"
+             xmlns:treeviewengine="clr-namespace:Syncfusion.TreeView.Engine;assembly=Syncfusion.Maui.TreeView"
+             xmlns:local="clr-namespace:MAUITreeView"
+             xmlns:behaviors="clr-namespace:MAUITreeView.Behaviors"
+             x:Class="MAUITreeView.MainPage">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:CustomSortComparer x:Key="CustomSortComparer" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <ContentPage.BindingContext>
+        <local:FileManagerViewModel x:Name="viewModel" />
+    </ContentPage.BindingContext>
+    
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,*">
+            <!-- Header Row -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,Auto"
+                  Padding="10">
+                <!-- File Name Header with Arrow -->
+                <StackLayout Grid.Column="0" 
+                           Orientation="Horizontal" 
+                           Padding="20,0,0,0"
+                           VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleFileNameSortCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Label Text="File Name"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           VerticalTextAlignment="Center" />
+                    <Label Text="{Binding FileNameArrowIcon}"
+                           FontFamily="OpenSansRegular"
+                           FontSize="20"
+                           VerticalTextAlignment="Center"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{Binding FileNameArrowColor}"
+                           Opacity="{Binding FileNameArrowOpacity}"
+                           Margin="5,0,0,0" />
+                </StackLayout>
+                
+                <!-- Date Modified Header with Arrow -->
+                <StackLayout Grid.Column="1" 
+                           Orientation="Horizontal" 
+                           Padding="0,0,20,0"
+                           VerticalOptions="Center"
+                           HorizontalOptions="End">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleDateSortCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Label Text="Date Modified"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           VerticalTextAlignment="Center" />
+                    <Label Text="{Binding DateArrowIcon}"
+                           FontFamily="OpenSansRegular"
+                           FontSize="20"
+                           VerticalTextAlignment="Center"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{Binding DateArrowColor}"
+                           Opacity="{Binding DateArrowOpacity}"
+                           Margin="5,0,0,0" />
+                </StackLayout>
+            </Grid>
+            <syncfusion:SfTreeView x:Name="treeView"
+                                   Margin="20,0,0,0"
+                                   Grid.Row="1"
+                                   EnableHorizontalScrolling="True"
+                                   ChildPropertyName="SubFiles"
+                                   ItemsSource="{Binding FileManagerNodes}"
+                                   NotificationSubscriptionMode="CollectionChange">
+                <syncfusion:SfTreeView.Behaviors>
+                    <behaviors:TreeViewSortBehavior />
+                </syncfusion:SfTreeView.Behaviors>
+                <syncfusion:SfTreeView.SortDescriptors>
+                    <treeviewengine:SortDescriptor Comparer="{StaticResource CustomSortComparer}" />
+                </syncfusion:SfTreeView.SortDescriptors>
+                <syncfusion:SfTreeView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid x:Name="grid"
+                              RowSpacing="0"
+                              ColumnSpacing="10"
+                              ColumnDefinitions="*,Auto"
+                              BackgroundColor="Transparent"
+                              Padding="10">
+                            <!-- File Name -->
+                            <Label Grid.Column="0"
+                                   LineBreakMode="NoWrap"
+                                   Text="{Binding ItemName}"
+                                   VerticalTextAlignment="Center" />
+                            <!-- Updated By -->
+                            <Label Grid.Column="1"
+                                   Text="{Binding Date, StringFormat='{0:M/d/yyyy}'}"
+                                   HorizontalTextAlignment="End"
+                                   Padding="0,0,50,0"
+                                   VerticalTextAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </syncfusion:SfTreeView.ItemTemplate>
+            </syncfusion:SfTreeView>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
