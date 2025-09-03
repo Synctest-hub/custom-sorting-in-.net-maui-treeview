@@ -1,5 +1,7 @@
 # custom-sorting-in-.net-maui-treeview
 
+This sample demonstrates how to do custom sorting in .NET MAUI TreeView (SfTreeView).
+
 ## Sample
 
 ```xaml
